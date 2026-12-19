@@ -1,98 +1,149 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ExternalLink, Github, Layers } from 'lucide-react';
-
-const projects = [
-    {
-        title: "Neuro-Orchestrator",
-        category: "AI Workflow",
-        desc: "A centralized N8N-powered brain for routing over 10,000 daily events across distributed systems.",
-        link: "#"
-    },
-    {
-        title: "Project: SENTINEL",
-        category: "Robotics",
-        desc: "Autonomous surveillance rover prototype with vision-based obstruction avoidance.",
-        link: "#"
-    },
-    {
-        title: "Voice-01 Agent",
-        category: "Voice AI",
-        desc: "Low-latency voice assistant capabale of handling complex engineering queries in real-time.",
-        link: "#"
-    }
-];
+import React, { useState, useMemo } from 'react';
+import { ArrowUpRight, Github } from 'lucide-react';
+import { PROJECT_CATEGORIES, FEATURED_PROJECTS, PROJECTS } from '../data/portfolio';
 
 const Projects = () => {
-    return (
-        <section id="projects" className="projects-section">
-            <div className="container">
-                <div className="flex-between" style={{ marginBottom: '3rem', alignItems: 'flex-end' }}>
-                    <div>
-                        <h2 className="section-title" style={{ fontSize: '2.5rem' }}>Builds & Deployments</h2>
-                        <p style={{ color: '#888' }}>Live systems engineered by CARLEELTECH</p>
-                    </div>
-                    <button style={{
-                        display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#0066cc',
-                        fontWeight: '600', border: 'none', background: 'none', cursor: 'pointer'
-                    }}>
-                        View Github <Github size={20} />
-                    </button>
+  const [activeCategory, setActiveCategory] = useState('All');
+
+  const filteredFeatured = useMemo(() => {
+    if (activeCategory === 'All') return FEATURED_PROJECTS;
+    return FEATURED_PROJECTS.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
+
+  const filteredRows = useMemo(() => {
+    if (activeCategory === 'All') return PROJECTS;
+    return PROJECTS.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
+
+  return (
+    <section id="work" className="section">
+      <div className="container">
+        <div className="section-header-row">
+          <div className="section-header" style={{ marginBottom: 0 }}>
+            <h2 className="section-title">Shipped systems</h2>
+            <p className="section-lead">
+              Selected robotics hardware, edge AI monitors, graph agents, and web applications with public code or live deployments.
+            </p>
+          </div>
+
+          <div className="filter-bar" role="group" aria-label="Filter projects by category">
+            {PROJECT_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  className={`filter-btn ${isActive ? 'active' : ''}`}
+                  aria-pressed={isActive}
+                  onClick={() => setActiveCategory(category)}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {filteredFeatured.length > 0 && (
+          <div
+            className="featured-work-grid"
+            style={
+              filteredFeatured.length === 1
+                ? { gridTemplateColumns: 'minmax(0, 1fr)' }
+                : undefined
+            }
+          >
+            {filteredFeatured.map((project) => (
+              <article key={project.id} className="project-feature-card">
+                {project.image && (
+                  <div className="project-feature-media">
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      width="1280"
+                      height="633"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                )}
+
+                <div className="project-feature-body">
+                  <div className="project-meta-row">
+                    <span className="project-category">{project.category}</span>
+                    <span className="tabular">{project.year}</span>
+                  </div>
+
+                  <h3 className="project-title">{project.title}</h3>
+                  <p className="project-desc">{project.desc}</p>
+                  <p className="project-stack">{project.stack}</p>
+
+                  <div className="project-links">
+                    <a
+                      href={project.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      <Github size={15} aria-hidden="true" />
+                      <span>{project.repoLabel || 'Repository'}</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+        {filteredRows.length > 0 && (
+          <div className="project-rows">
+            {filteredRows.map((project) => (
+              <article key={project.id} className="project-row">
+                <div className="project-row-head">
+                  <div className="project-meta-row" style={{ justifyContent: 'flex-start', gap: '12px' }}>
+                    <span className="project-category">{project.category}</span>
+                    <span className="tabular">{project.year}</span>
+                  </div>
+                  <h3 className="project-title">{project.title}</h3>
                 </div>
 
-                <div className="projects-grid">
-                    {projects.map((project, i) => (
-                        <a
-                            key={i}
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{ display: 'block', textDecoration: 'none' }}
-                        >
-                            <motion.div
-                                initial={{ opacity: 0, y: 50 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.2 }}
-                                whileHover={{ y: -10 }}
-                                className="glass-card group"
-                                style={{ cursor: 'pointer', height: '100%' }}
-                            >
-                                <div style={{ position: 'absolute', top: '1rem', right: '1rem', opacity: 0, transition: 'opacity 0.3s' }} className="group-hover-visible">
-                                    <ExternalLink color="#0066cc" />
-                                </div>
-
-                                <div className="project-tag">
-                                    {project.category}
-                                </div>
-                                <h3 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem', color: '#222' }}>
-                                    {project.title}
-                                </h3>
-                                <p style={{ color: '#666', marginBottom: '1.5rem', lineHeight: '1.6' }}>
-                                    {project.desc}
-                                </p>
-
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', fontFamily: 'monospace', color: '#999' }}>
-                                    <Layers size={14} /> <span>v1.0.4 - STABLE</span>
-                                </div>
-
-                                <div style={{
-                                    position: 'absolute', bottom: 0, left: 0, width: '100%', height: '4px',
-                                    background: 'linear-gradient(90deg, #0066cc, transparent)', transform: 'scaleX(0)',
-                                    transformOrigin: 'left', transition: 'transform 0.5s'
-                                }} className="hover-line" />
-                            </motion.div>
-                        </a>
-                    ))}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <p className="project-desc">{project.desc}</p>
+                  <p className="project-stack" style={{ marginTop: 0, paddingTop: 0 }}>
+                    {project.stack}
+                  </p>
                 </div>
 
-                <style>{`
-            .glass-card:hover .group-hover-visible { opacity: 1 !important; }
-            .glass-card:hover .hover-line { transform: scaleX(1) !important; }
-        `}</style>
-            </div>
-        </section>
-    );
+                <div className="project-row-actions">
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      <span>Live demo</span>
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  )}
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                    style={{ color: 'var(--ink-secondary)' }}
+                  >
+                    <Github size={15} aria-hidden="true" />
+                    <span>Code</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
 };
 
 export default Projects;

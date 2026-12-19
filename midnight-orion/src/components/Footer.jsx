@@ -1,47 +1,111 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
+import { Copy, Check, Mail, ArrowUpRight, Mic } from 'lucide-react';
+import { IDENTITY } from '../data/portfolio';
 
-const Footer = () => {
-    return (
-        <footer className="footer">
-            <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '1px', background: 'linear-gradient(90deg, transparent, #0066cc, transparent)', opacity: 0.5 }}></div>
-            <div className="container" style={{ position: 'relative', zIndex: 10 }}>
-                <div className="footer-grid">
-                    <div>
-                        <h4 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>CARLEELTECH</h4>
-                        <p style={{ color: '#aaa', fontSize: '0.9rem', lineHeight: '1.6' }}>
-                            Engineering the future with AI, Robotics, and Automation.
-                        </p>
-                    </div>
-                    <div>
-                        <h5 style={{ fontWeight: 'bold', marginBottom: '1rem', color: '#ccc' }}>System</h5>
-                        <ul className="footer-links">
-                            <li><a href="#">Login</a></li>
-                            <li><a href="#">Status</a></li>
-                            <li><a href="#">Documentation</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h5 style={{ fontWeight: 'bold', marginBottom: '1rem', color: '#ccc' }}>Connect</h5>
-                        <ul className="footer-links">
-                            {/* PASTE YOUR LINKS INSIDE THE href="" BELOW */}
-                            <li><a href="https://linkedin.com/in/carleeltech" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                            <li><a href="https://github.com/carleeltech" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                            <li><a href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer">Twitter</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h5 style={{ fontWeight: 'bold', marginBottom: '1rem', color: '#ccc' }}>Contact</h5>
-                        <p style={{ fontSize: '0.9rem', color: '#999', marginBottom: '0.5rem' }}>systems@carleeltech.com</p>
-                        <button style={{ color: '#4d94ff', fontSize: '0.9rem', fontWeight: '600', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>Initiate Call: JIMOH</button>
-                    </div>
-                </div>
-                <div style={{ borderTop: '1px solid #222', paddingTop: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', color: '#555' }}>
-                    <p>&copy; 2026 CARLEELTECH. All Systems Operational.</p>
-                    <p>Designed by DeepMind Agent</p>
-                </div>
+const Footer = ({ onOpenJimoh }) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(IDENTITY.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      const input = document.createElement('input');
+      input.value = IDENTITY.email;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    }
+  }, []);
+
+  return (
+    <footer id="contact" className="footer">
+      <div className="container">
+        <div className="contact-grid">
+          <div>
+            <h2 className="contact-title">Build something real together.</h2>
+            <p className="contact-lead">
+              Available for robotics engineering collaborations, embedded IoT prototyping, AI automation systems, and research partnerships.
+            </p>
+            <div className="contact-actions">
+              <a href={`mailto:${IDENTITY.email}`} className="btn btn-primary">
+                <Mail size={16} aria-hidden="true" />
+                <span>Send email</span>
+              </a>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={handleCopyEmail}
+                aria-live="polite"
+              >
+                {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                <span>{copied ? 'Copied email' : 'Copy email'}</span>
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onClick={onOpenJimoh}
+              >
+                <Mic size={16} aria-hidden="true" />
+                <span>Talk to JIMOH</span>
+              </button>
             </div>
-        </footer>
-    );
+          </div>
+
+          <div className="contact-meta-list">
+            <div className="contact-meta-row">
+              <span className="contact-meta-label">Email</span>
+              <a href={`mailto:${IDENTITY.email}`} className="contact-meta-value">
+                {IDENTITY.email}
+              </a>
+            </div>
+            <div className="contact-meta-row">
+              <span className="contact-meta-label">WhatsApp / Phone</span>
+              <a
+                href={IDENTITY.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-meta-value tabular"
+              >
+                {IDENTITY.phoneDisplay} <ArrowUpRight size={14} style={{ display: 'inline', verticalAlign: '-2px' }} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="contact-meta-row">
+              <span className="contact-meta-label">GitHub</span>
+              <a
+                href={IDENTITY.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-meta-value"
+              >
+                github.com/CARLEELTECH0 <ArrowUpRight size={14} style={{ display: 'inline', verticalAlign: '-2px' }} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="contact-meta-row" style={{ borderBottom: 'none', paddingBottom: 0 }}>
+              <span className="contact-meta-label">LinkedIn</span>
+              <a
+                href={IDENTITY.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-meta-value"
+              >
+                linkedin.com/in/carleeltech <ArrowUpRight size={14} style={{ display: 'inline', verticalAlign: '-2px' }} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <p>© 2026 {IDENTITY.brand} — {IDENTITY.fullName}. Lagos, Nigeria.</p>
+          <p>{IDENTITY.education}</p>
+        </div>
+      </div>
+    </footer>
+  );
 };
 
 export default Footer;
