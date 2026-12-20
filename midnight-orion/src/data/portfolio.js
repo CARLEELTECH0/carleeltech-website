@@ -1,17 +1,33 @@
 export const IDENTITY = {
   brand: 'CARLEELTECH',
+  domain: 'https://carleeltech.com.ng',
   fullName: 'Khalilulah Olamilekan Jimoh',
   alias: 'CARLEEL',
   role: 'Founder & Lead Mechatronics Architect',
   location: 'Ikorodu, Lagos, Nigeria',
   education: 'BEng. Mechatronics Engineering, LASUSTECH',
+  headshot: '/images/khalilulah-olamilekan-jimoh-headshot.jpg',
   email: 'jimohkhalilulaholamilekan@gmail.com',
   phoneDisplay: '+234 708 143 3528',
   whatsapp: 'https://wa.me/2347081433528',
   github: 'https://github.com/CARLEELTECH0',
   linkedin: 'https://ng.linkedin.com/in/carleeltech',
+  x: 'https://x.com/Carleel_Ai',
+  instagram: 'https://www.instagram.com/carleeltech/',
+  tiktok: 'https://www.tiktok.com/@carleeltech',
+  telegram: 'https://t.me/carleel_ai',
+  discordHandle: 'carleel_ai',
   elevenLabsAgentId: 'agent_8801kdtf33y2fybasrew7fkbnbzt',
 };
+
+export const SOCIAL_PROFILES = [
+  { label: 'GitHub', handle: 'CARLEELTECH0', url: 'https://github.com/CARLEELTECH0' },
+  { label: 'LinkedIn', handle: 'in/carleeltech', url: 'https://ng.linkedin.com/in/carleeltech' },
+  { label: 'X', handle: '@Carleel_Ai', url: 'https://x.com/Carleel_Ai' },
+  { label: 'Instagram', handle: '@carleeltech', url: 'https://www.instagram.com/carleeltech/' },
+  { label: 'TikTok', handle: '@carleeltech', url: 'https://www.tiktok.com/@carleeltech' },
+  { label: 'Telegram', handle: '@carleel_ai', url: 'https://t.me/carleel_ai' },
+];
 
 export const FARMOS_CASE = {
   title: 'CARLEELTECH FarmOS',

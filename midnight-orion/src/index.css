@@ -990,6 +990,92 @@ ul {
   color: var(--accent-hover);
 }
 
+.discord-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  background: none;
+  border: none;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: fit-content;
+  transition-property: color, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+.discord-copy-btn:hover {
+  color: var(--accent-hover);
+}
+
+.discord-copy-btn:active {
+  transform: scale(0.97);
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.social-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  transition-property: border-color, background-color, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+.social-link-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-elevated);
+}
+
+.social-link-card:active {
+  transform: scale(0.98);
+}
+
+.social-link-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.social-link-label {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.social-link-handle {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-link-arrow {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.social-link-card:hover .social-link-arrow {
+  color: var(--accent-hover);
+}
+
 .footer-bottom {
   padding-top: 24px;
   padding-right: 260px;
@@ -1094,6 +1180,10 @@ ul {
   .sector-list {
     grid-template-columns: 1fr;
   }
+
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 480px) {
@@ -1111,6 +1201,10 @@ ul {
 
   .nav-actions .btn {
     width: auto;
+  }
+
+  .social-grid {
+    grid-template-columns: 1fr;
   }
 }
 

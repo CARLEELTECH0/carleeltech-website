@@ -61,11 +61,12 @@ const Hero = () => {
         >
           <div className="hero-image-frame">
             <img
-              src="/images/khalilulah-portrait.jpg"
-              alt="Portrait of Khalilulah Olamilekan Jimoh (CARLEEL), founder of CARLEELTECH"
+              src={IDENTITY.headshot}
+              alt="Khalilulah Olamilekan Jimoh (CARLEEL), Mechatronics Engineer and Robotics Architect, portrait"
               width="760"
               height="760"
               loading="eager"
+              fetchPriority="high"
               decoding="async"
             />
           </div>

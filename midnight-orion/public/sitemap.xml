@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://carleeltech.com.ng/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://carleeltech.com.ng/images/khalilulah-olamilekan-jimoh-headshot.jpg</image:loc>
+      <image:title>Khalilulah Olamilekan Jimoh (CARLEEL) — Headshot Portrait</image:title>
+      <image:caption>Portrait of Khalilulah Olamilekan Jimoh (CARLEEL), Founder and Lead Mechatronics Architect at CARLEELTECH in Lagos, Nigeria</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://carleeltech.com.ng/images/farmos-showcase.jpg</image:loc>
+      <image:title>CARLEELTECH FarmOS Mobile PWA Dashboard</image:title>
+      <image:caption>Offline-resilient wireless spatial operations platform for mixed farms by CARLEELTECH</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://carleeltech.com.ng/images/archrover-chassis.jpg</image:loc>
+      <image:title>ArchRover Autonomous Field Robotics Chassis</image:title>
+      <image:caption>Custom articulated four-wheel robotics chassis built by CARLEELTECH for subterranean exploration</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://carleeltech.com.ng/images/poultry-edge-ai.jpg</image:loc>
+      <image:title>Poultry Health Edge AI Monitor Dashboard</image:title>
+      <image:caption>Offline Raspberry Pi 4B TensorFlow Lite acoustic and environmental flock monitor by CARLEELTECH</image:caption>
+    </image:image>
+  </url>
+</urlset>

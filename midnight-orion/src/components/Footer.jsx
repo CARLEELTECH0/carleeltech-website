@@ -1,25 +1,25 @@
 import React, { useState, useCallback } from 'react';
 import { Copy, Check, Mail, ArrowUpRight, Mic } from 'lucide-react';
-import { IDENTITY } from '../data/portfolio';
+import { IDENTITY, SOCIAL_PROFILES } from '../data/portfolio';
 
 const Footer = ({ onOpenJimoh }) => {
-  const [copied, setCopied] = useState(false);
+  const [copiedField, setCopiedField] = useState('');
 
-  const handleCopyEmail = useCallback(async () => {
+  const copyText = useCallback(async (value, key) => {
     try {
-      await navigator.clipboard.writeText(IDENTITY.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      await navigator.clipboard.writeText(value);
     } catch {
       const input = document.createElement('input');
-      input.value = IDENTITY.email;
+      input.value = value;
       document.body.appendChild(input);
       input.select();
       document.execCommand('copy');
       document.body.removeChild(input);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
     }
+    setCopiedField(key);
+    window.setTimeout(() => {
+      setCopiedField((current) => (current === key ? '' : current));
+    }, 2200);
   }, []);
 
   return (
@@ -39,11 +39,15 @@ const Footer = ({ onOpenJimoh }) => {
               <button
                 type="button"
                 className="btn btn-secondary"
-                onClick={handleCopyEmail}
+                onClick={() => copyText(IDENTITY.email, 'email')}
                 aria-live="polite"
               >
-                {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-                <span>{copied ? 'Copied email' : 'Copy email'}</span>
+                {copiedField === 'email' ? (
+                  <Check size={16} aria-hidden="true" />
+                ) : (
+                  <Copy size={16} aria-hidden="true" />
+                )}
+                <span>{copiedField === 'email' ? 'Copied email' : 'Copy email'}</span>
               </button>
               <button
                 type="button"
@@ -71,32 +75,45 @@ const Footer = ({ onOpenJimoh }) => {
                 rel="noopener noreferrer"
                 className="contact-meta-value tabular"
               >
-                {IDENTITY.phoneDisplay} <ArrowUpRight size={14} style={{ display: 'inline', verticalAlign: '-2px' }} aria-hidden="true" />
-              </a>
-            </div>
-            <div className="contact-meta-row">
-              <span className="contact-meta-label">GitHub</span>
-              <a
-                href={IDENTITY.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-meta-value"
-              >
-                github.com/CARLEELTECH0 <ArrowUpRight size={14} style={{ display: 'inline', verticalAlign: '-2px' }} aria-hidden="true" />
+                {IDENTITY.phoneDisplay}{' '}
+                <ArrowUpRight size={14} style={{ display: 'inline', verticalAlign: '-2px' }} aria-hidden="true" />
               </a>
             </div>
             <div className="contact-meta-row" style={{ borderBottom: 'none', paddingBottom: 0 }}>
-              <span className="contact-meta-label">LinkedIn</span>
-              <a
-                href={IDENTITY.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-meta-value"
+              <span className="contact-meta-label">Discord</span>
+              <button
+                type="button"
+                className="discord-copy-btn mono"
+                onClick={() => copyText(IDENTITY.discordHandle, 'discord')}
+                aria-live="polite"
               >
-                linkedin.com/in/carleeltech <ArrowUpRight size={14} style={{ display: 'inline', verticalAlign: '-2px' }} aria-hidden="true" />
-              </a>
+                <span>{copiedField === 'discord' ? 'Copied: ' : ''}{IDENTITY.discordHandle}</span>
+                {copiedField === 'discord' ? (
+                  <Check size={14} aria-hidden="true" />
+                ) : (
+                  <Copy size={14} aria-hidden="true" />
+                )}
+              </button>
             </div>
           </div>
+        </div>
+
+        <div className="social-grid" aria-label="Verified social profiles">
+          {SOCIAL_PROFILES.map((profile) => (
+            <a
+              key={profile.label}
+              href={profile.url}
+              target="_blank"
+              rel="me noopener noreferrer"
+              className="social-link-card"
+            >
+              <div className="social-link-meta">
+                <span className="social-link-label">{profile.label}</span>
+                <span className="social-link-handle">{profile.handle}</span>
+              </div>
+              <ArrowUpRight size={15} className="social-link-arrow" aria-hidden="true" />
+            </a>
+          ))}
         </div>
 
         <div className="footer-bottom">

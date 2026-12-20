@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://carleeltech.com.ng/sitemap.xml
